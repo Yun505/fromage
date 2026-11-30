@@ -5,7 +5,7 @@ import type {
   PairingSuggestion,
 } from "../../../shared/types";
 
-const API_BASE = "http://localhost:3001";
+const API_BASE = import.meta.env.VITE_API_BASE ?? "http://localhost:3001";
 
 // Turns a failed response into a thrown Error, using the
 // server's { error: "..." } message when there is one.
