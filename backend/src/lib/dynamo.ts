@@ -17,7 +17,7 @@ const client = new DynamoDBClient({
 export const ddb = DynamoDBDocumentClient.from(client);
 
 export const TABLES = {
-  CHEESES: "Cheeses",
-  TASTINGS: "Tastings",
-  USERS: "Users",
+  CHEESES: process.env.CHEESES_TABLE ?? "Cheeses",
+  TASTINGS: process.env.TASTINGS_TABLE ?? "Tastings",
+  USERS: process.env.USERS_TABLE ?? "Users",
 } as const;
