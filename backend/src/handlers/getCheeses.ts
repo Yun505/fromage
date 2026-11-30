@@ -4,8 +4,8 @@ import type { HandlerEvent, HandlerResult } from "../lib/handlerTypes";
 import type { Cheese } from "../../../shared/types";
 
 export async function getCheeses(event: HandlerEvent): Promise<HandlerResult> {
-  const { Items } = await ddb.send(new ScanCommand({ TableName: TABLES.CHEESES }));
-  let cheeses = (Items ?? []) as Cheese[];
+  const out = await ddb.send(new ScanCommand({ TableName: TABLES.CHEESES }));
+  let cheeses = (out.Items ?? []) as Cheese[];
 
   const { moisture, milk, search } = event.queryParams;
   if (moisture) cheeses = cheeses.filter((c) => c.moisture === moisture);
