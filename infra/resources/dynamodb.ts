@@ -1,7 +1,5 @@
 import * as aws from "@pulumi/aws";
 
-// No explicit `name`: Pulumi generates one (cheeses-3f9a21c). The Lambda
-// functions receive the real name through an environment variable.
 export const cheesesTable = new aws.dynamodb.Table("cheeses", {
     billingMode: "PAY_PER_REQUEST", // on-demand: no idle cost
     hashKey: "cheeseId",
